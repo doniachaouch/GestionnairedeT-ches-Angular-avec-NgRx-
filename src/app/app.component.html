@@ -1,0 +1,21 @@
+<div class="app-container">
+  <header class="header" *ngIf="isAuthenticated$ | async">
+    <div class="container">
+      <div class="header-content">
+        <div class="logo">📝 Gestionnaire de Tâches</div>
+        <div class="user-info">
+          <span *ngIf="user$ | async as user">
+            Bonjour {{ user.name || user.email }} !
+          </span>
+          <button class="btn btn-secondary btn-sm" (click)="onLogout()">
+            Déconnexion
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <router-outlet></router-outlet>
+  </main>
+</div>

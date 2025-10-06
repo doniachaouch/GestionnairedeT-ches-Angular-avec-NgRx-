@@ -1,0 +1,83 @@
+<div class="container">
+  <div class="page-header">
+    <h1>Mes Tâches</h1>
+    <button 
+      class="btn btn-primary" 
+      (click)="onAddTodo()"
+      [disabled]="loading$ | async"
+    >
+      + Nouvelle Tâche
+    </button>
+  </div>
+
+  
+  <div *ngIf="showAddForm" class="fade-in">
+    <app-todo-form
+      [todo]="editingTodo"
+      [isEditing]="!!editingTodo"
+      (formSubmitted)="onFormSubmitted()"
+      (formCancelled)="onFormCancelled()"
+    ></app-todo-form>
+  </div>
+
+  
+  <div class="card">
+    <div class="todo-header">
+      <h2>Vos Tâches</h2>
+      <div *ngIf="loading$ | async" class="spinner"></div>
+    </div>
+
+    <div *ngIf="todos$ | async as todos">
+      <div *ngIf="todos.length === 0" class="empty-state">
+        <h3>Aucune tâche pour le moment</h3>
+        <p>Créez votre première tâche pour commencer !</p>
+        <button class="btn btn-primary" (click)="onAddTodo()">
+          Créer ma première tâche
+        </button>
+      </div>
+
+      <div *ngFor="let todo of todos" class="todo-item fade-in" [class.completed]="todo.completed">
+        <div class="todo-header">
+          <div class="todo-title">
+            <input
+              type="checkbox"
+              [checked]="todo.completed"
+              (change)="onToggleComplete(todo)"
+              class="todo-checkbox"
+            />
+            <span>{{ todo.title }}</span>
+          </div>
+          <span class="priority-badge" [ngClass]="getPriorityClass(todo.priority)">
+            {{ getPriorityText(todo.priority) }}
+          </span>
+        </div>
+
+        <div class="todo-description" *ngIf="todo.description">
+          {{ todo.description }}
+        </div>
+
+        <div class="todo-meta">
+          <span>Échéance : {{ formatDate(todo.dueDate) }}</span>
+          <span>Créée le : {{ formatDate(todo.createdAt) }}</span>
+        </div>
+
+        <div class="todo-actions">
+          <button
+            class="btn btn-secondary btn-sm"
+            (click)="onEditTodo(todo)"
+            [disabled]="loading$ | async"
+          >
+            Modifier
+          </button>
+          <button
+            class="btn btn-danger btn-sm"
+            (click)="onDeleteTodo(todo.id)"
+            [disabled]="loading$ | async"
+          >
+            Supprimer
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

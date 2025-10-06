@@ -1,0 +1,86 @@
+<div class="card">
+  <h3>{{ isEditing ? 'Modifier la Tâche' : 'Nouvelle Tâche' }}</h3>
+  
+  <form [formGroup]="todoForm" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label for="title" class="form-label">Titre *</label>
+      <input
+        type="text"
+        id="title"
+        class="form-control"
+        [class.is-invalid]="title?.invalid && title?.touched"
+        formControlName="title"
+        placeholder="Titre de la tâche"
+      />
+      <div *ngIf="title?.invalid && title?.touched" class="invalid-feedback">
+        Le titre est obligatoire
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="description" class="form-label">Description *</label>
+      <textarea
+        id="description"
+        class="form-control"
+        [class.is-invalid]="description?.invalid && description?.touched"
+        formControlName="description"
+        placeholder="Description de la tâche"
+        rows="3"
+      ></textarea>
+      <div *ngIf="description?.invalid && description?.touched" class="invalid-feedback">
+        La description est obligatoire
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="priority" class="form-label">Priorité *</label>
+      <select
+        id="priority"
+        class="form-control"
+        [class.is-invalid]="priority?.invalid && priority?.touched"
+        formControlName="priority"
+      >
+        <option *ngFor="let option of priorityOptions" [value]="option.value">
+          {{ option.label }}
+        </option>
+      </select>
+      <div *ngIf="priority?.invalid && priority?.touched" class="invalid-feedback">
+        <div *ngIf="priority?.errors?.['required']">La priorité est obligatoire</div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="dueDate" class="form-label">Date d'échéance *</label>
+      <input
+        type="date"
+        id="dueDate"
+        class="form-control"
+        [class.is-invalid]="dueDate?.invalid && dueDate?.touched"
+        formControlName="dueDate"
+      />
+      <div *ngIf="dueDate?.invalid && dueDate?.touched" class="invalid-feedback">
+        La date d'échéance est obligatoire
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button
+        type="button"
+        class="btn btn-secondary"
+        (click)="onCancel()"
+        [disabled]="loading$ | async"
+      >
+        Annuler
+      </button>
+      <button
+        type="submit"
+        class="btn btn-primary"
+        [disabled]="todoForm.invalid || (loading$ | async)"
+      >
+        <span *ngIf="loading$ | async" class="spinner"></span>
+        <span *ngIf="!(loading$ | async)">{{ isEditing ? 'Mettre à jour' : 'Créer' }} la Tâche</span>
+        <span *ngIf="loading$ | async">{{ isEditing ? 'Mise à jour...' : 'Création...' }}</span>
+      </button>
+    </div>
+  </form>
+</div>

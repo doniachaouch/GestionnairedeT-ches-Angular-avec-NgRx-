@@ -1,0 +1,62 @@
+<div class="container">
+  <div class="card">
+    <div class="todo-header">
+      <h2>My Todos</h2>
+      <div *ngIf="loading$ | async" class="spinner"></div>
+    </div>
+
+    <div *ngIf="error$ | async as error" class="alert alert-danger">
+      {{ error }}
+    </div>
+
+    <div *ngIf="todos$ | async as todos">
+      <div *ngIf="todos.length === 0" class="empty-state">
+        <h3>No todos yet</h3>
+        <p>Create your first todo to get started!</p>
+      </div>
+
+      <div *ngFor="let todo of todos" class="todo-item fade-in" [class.completed]="todo.completed">
+        <div class="todo-header">
+          <div class="todo-title">
+            <input
+              type="checkbox"
+              [checked]="todo.completed"
+              (change)="onToggleComplete(todo.id)"
+              class="todo-checkbox"
+            />
+            <span>{{ todo.title }}</span>
+          </div>
+          <span class="priority-badge" [ngClass]="getPriorityClass(todo.priority)">
+            {{ getPriorityText(todo.priority) }}
+          </span>
+        </div>
+
+        <div class="todo-description" *ngIf="todo.description">
+          {{ todo.description }}
+        </div>
+
+        <div class="todo-meta">
+          <span>Due: {{ formatDate(todo.dueDate) }}</span>
+          <span>Created: {{ formatDate(todo.createdAt) }}</span>
+        </div>
+
+        <div class="todo-actions">
+          <button
+            class="btn btn-secondary btn-sm"
+            (click)="onEditTodo(todo)"
+            [disabled]="loading$ | async"
+          >
+            Edit
+          </button>
+          <button
+            class="btn btn-danger btn-sm"
+            (click)="onDeleteTodo(todo.id)"
+            [disabled]="loading$ | async"
+          >
+            Delete
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
